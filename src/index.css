@@ -1,0 +1,190 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 270 30% 98%;
+    --foreground: 270 15% 20%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 270 15% 20%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 270 15% 20%;
+
+    --primary: 270 65% 65%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 150 40% 85%;
+    --secondary-foreground: 270 15% 20%;
+
+    --muted: 270 20% 92%;
+    --muted-foreground: 270 10% 50%;
+
+    --accent: 340 70% 75%;
+    --accent-foreground: 270 15% 20%;
+
+    --destructive: 0 70% 65%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 270 20% 90%;
+    --input: 270 20% 90%;
+    --ring: 270 65% 65%;
+
+    --radius: 0.75rem;
+
+    /* Priority colors */
+    --priority-high: 0 84% 60%;
+    --priority-medium: 38 92% 50%;
+    --priority-low: 217 91% 60%;
+    --priority-none: 215 16% 47%;
+
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --shadow-soft: 0 4px 20px -4px hsl(270 30% 50% / 0.15);
+    --shadow-glow: 0 0 30px hsl(270 65% 65% / 0.2);
+  }
+
+  .dark {
+    --background: 250 30% 12%;
+    --foreground: 270 20% 92%;
+
+    --card: 250 25% 16%;
+    --card-foreground: 270 20% 92%;
+
+    --popover: 250 25% 16%;
+    --popover-foreground: 270 20% 92%;
+
+    --primary: 270 60% 70%;
+    --primary-foreground: 250 30% 12%;
+
+    --secondary: 150 35% 40%;
+    --secondary-foreground: 270 20% 92%;
+
+    --muted: 250 20% 20%;
+    --muted-foreground: 270 15% 65%;
+
+    --accent: 340 60% 60%;
+    --accent-foreground: 270 20% 92%;
+
+    --destructive: 0 60% 55%;
+    --destructive-foreground: 270 20% 92%;
+
+    --border: 250 20% 22%;
+    --input: 250 20% 22%;
+    --ring: 270 60% 70%;
+
+    /* Priority colors - adjusted for dark mode */
+    --priority-high: 0 84% 60%;
+    --priority-medium: 38 92% 50%;
+    --priority-low: 217 91% 60%;
+    --priority-none: 215 16% 47%;
+
+    /* Animations */
+    --shadow-soft: 0 4px 20px -4px hsl(270 50% 8% / 0.4);
+    --shadow-glow: 0 0 30px hsl(270 60% 70% / 0.15);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+}
+
+@layer utilities {
+  .task-card-enter {
+    animation: slideInUp 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .task-card-exit {
+    animation: slideOutDown 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  @keyframes slideInUp {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes slideOutDown {
+    from {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    to {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+  }
+}
+
+/* Fix for react-day-picker calendar layout */
+.rdp {
+  --rdp-cell-size: 2.25rem;
+}
+
+/* Override ALL potential calendar classes to use table layout */
+.rdp table,
+.rdp[class*="table"],
+table.rdp-table {
+  display: table !important;
+  width: 100% !important;
+  table-layout: fixed !important;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.rdp thead,
+.rdp[class*="thead"],
+thead.rdp-thead {
+  display: table-header-group !important;
+}
+
+.rdp tbody,
+.rdp[class*="tbody"],
+tbody.rdp-tbody {
+  display: table-footer-group !important;
+}
+
+.rdp tr,
+.rdp[class*="row"],
+tr.rdp-row,
+tr.rdp-head_row {
+  display: table-row !important;
+}
+
+.rdp td,
+.rdp th,
+.rdp[class*="cell"],
+td.rdp-cell,
+th.rdp-cell,
+th.rdp-head_cell {
+  display: table-cell !important;
+  width: calc(100% / 7) !important;
+  text-align: center !important;
+  vertical-align: middle !important;
+  padding: 0.25rem !important;
+}
+
+.rdp-day {
+  width: 2.25rem !important;
+  height: 2.25rem !important;
+  margin: 0 auto !important;
+  display: inline-flex !important;
+}
